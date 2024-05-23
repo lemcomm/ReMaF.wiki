@@ -23,9 +23,10 @@ Bare essentials to get this running.
 ### Part 1.1 - Map Server (Optional)
 If you just want to code, overwrite the host variable in map.js before basepath is declared to set it to `mightandfealty.com`. If you're feeling adventurous though, you can setup your own.
 
-* `sudo apt-get install python-flup`
-* `sudo apt-get install python-paste`
+* ~~`sudo apt-get install python-flup`~~
+* ~~`sudo apt-get install python-paste`~~
 * `sudo apt-get install qgis-server`
+* `sudo apt-get install libapache2-mod-fcgid`
 
 ### Part 1.2 - Web Server (Optional)
 You will also need apache, and to talk to Andrew about what needs to be in the site file for M&F. Instructions for this will be included at a later date.
