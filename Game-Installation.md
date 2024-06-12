@@ -139,11 +139,11 @@ Next, you need to run a single simple command inside the SQL database you made e
 ### Part 5.4 - Creating a User
 You will need some credentials to log into your own instance, so run the following command and provide the requested data.
 
-* `php app/console fos:user:create`
+* `php app/console maf:user:create`
 
 If you want to test GM or Admin sides, you'll also need to run:
 
-* `php app/console fos:user:promote`
+* ~~`php app/console maf:user:promote`~~
 
 And assign the appropriate role you wish to test.
 
@@ -153,15 +153,7 @@ At this point, its best to test your configuration. The easiest way to do this, 
 * `cd /var/www/maf/`  
 * `php app/console server:start`
 
-If you get no CSS (no style information), run the following command from that directory:
-
-* `php app/console assets:install`
-
-Assuming you now have style, you can run the following commands to build the entity data.
-
-* `php app/console doctrine:generate:entities BM2 --no-backup` 
-
-At this point, you should have a user account to log in with. Go ahead and click login on the M&F landing page, fill out the boxes, and press submit. If you get a blank page going nowhere, restart your machine. This means PHP isn't loading the PDO drivers correctly.
+At this point, you should have a user account to log in with. Go ahead and click login on the M&F landing page, fill out the boxes, and press submit. If you get a blank page going nowhere, restart your machine. This means PHP isn't loading the SQL drivers correctly.
 
 You will probably get an offset error at this point, because the game expects some UpdateNote to already exist. So lets make one:
 
