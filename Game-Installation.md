@@ -2,15 +2,15 @@ WARNING: This page is very much work in progress! Do not trust any of it at the 
 
 Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Python, Tilecache, and PostgreSQL, with additional installations of a QGIS Server, Graphviz, and the libraries required to connect them all to each other. Installation on other OS's may be doable (Ubuntu, for instance), but are not officially supported. This installation guide will assume you're loading everything on to a freshly installed copy of Debian 10 or Ubuntu 20, and logged in as a user with sudo privileges.
 
-## Minimum System Requirements (Lowest Known Functional Configuration)
-* Debian 10 OR Ubuntu 20.04 (Not confirmed functional on new versions)  
+## Minimum System Requirements (Known Functional Configuration)
+* Ubuntu 24.04  
 * A CPU -- This mostly determines how fast the game turns will process. Faster is better. More cores will allow some turn scripts to multi-thread AND assist the users with not slowing each other's access down.
 * 4 GB RAM -- Certain game scripts (mostly battles, but also some game turn code) require a considerable amount of memory, and will check php.ini's config value for max memory to use. Update that in your local config as appropriate.
 * HDD with at least 5GB of free space. -- This is mostly to allow space for the statistics logging, which will in time take up the bulk of your database--stats and messages anyways.
 
-Because someone will ask, M&F itself run on a 4 CPU vHost with 8GB of RAM, hosted at [Linode](https://www.linode.com/lp/refer/?r=aa4efdad3b06c149eb7dd90af49585b8691b2dc3) (and yes, that's a referral link, you can web search Linode yourself if that bothers you, but using it gets you $100 credit and if you do spend $25 we get a $25 credit for referring you).
+Because someone will ask, M&F itself runs on a 4 CPU vHost with 8GB of RAM, hosted at [Linode](https://www.linode.com/lp/refer/?r=aa4efdad3b06c149eb7dd90af49585b8691b2dc3) (and yes, that's a referral link, you can web search Linode yourself if that bothers you, but using it gets you $100 credit and if you do spend $25 we get a $25 credit for referring you).
 
-Note: The game code here assumes that there is a GIS map server at `https://maps.[YOURHOST.YOURTLD]/` and a tilecache at `https://maps.[YOURHOST.YOURTLD]/tilecache` in order to render the map. If you want to change these, you'll need to edit [map.js](https://github.com/lemcomm/ReMaF/blob/main/public/map/map.js) so that `basepath` and `tilecache_url` point to the appropriate locations. If you're setting up a development instance, I recommend just pointing them to the live game--that is, overwrite the host variable to `mightandfealty.com`.
+Note: The game code here assumes that there is a GIS map server at `https://maps.[YOURHOST.YOURTLD]/` in order to render the map. If you want to change these, you'll need to edit [map.js](https://github.com/lemcomm/ReMaF/blob/main/public/map/map.js) so that `basepath` points to the appropriate location. If you're setting up a development instance, I recommend just pointing them to the live game--that is, overwrite the host variable to `mightandfealty.com`.
 
 ## Part 1 - Installing Supporting Software
 Bare essentials to get this running.
@@ -65,7 +65,6 @@ After that run the following:
 * `sudo a2enmod proxy_fcgi`
 * `sudo a2ensite maf`
 * `sudo service apache2 restart`
-* `sudo 
 
 ## Part 2 - Configuring Supporting Software
 M&F is setup to run in basically any operating environment, but it works best if PHP is given access to sufficient quantities of RAM and allowed atleast a thousand variables for web server users (this allows users to manage sufficient numbers of soldiers--we're working on making soldiers more user friendly, so this may change).
