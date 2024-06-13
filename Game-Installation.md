@@ -24,6 +24,7 @@ Bare essentials to get this running.
 * `sudo apt-get install postgis`  
 * `sudo apt-get install php-pgsql`  
 * `sudo apt-get install unzip`
+* `sudo apt-get install graphviz`
 
 ### Part 1.1 - Map Server (Optional)
 If you just want to code, overwrite the host variable in map.js before basepath is declared to set it to `mightandfealty.com`. If you're feeling adventurous though, you can setup your own.
