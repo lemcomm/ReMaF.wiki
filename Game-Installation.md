@@ -15,7 +15,7 @@ Note: The game code here assumes that there is a GIS map server at `https://maps
 ## Part 1 - Installing Supporting Software
 Bare essentials to get this running.
 
-* `sudo apt-get install php` -- Versions 8.3+ are supported.  
+* `sudo apt-get install php` -- Versions 8.4+ are supported.  
 * `sudo apt-get install php-dom`  
 * `sudo apt-get install php-xml`
 * `sudo apt-get install php-fpm`
