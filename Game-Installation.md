@@ -73,7 +73,7 @@ M&F is setup to run in basically any operating environment, but it works best if
 More RAM lets the turn processing happen faster and in fewer database actions, while more variables allows users to field more soldiers. Specifically, you'll want to set in `php/{version}/fpm/php.ini`:
 
 > memory_limit = 256M  
-> max_executuion_time = 60
+> max_execution_time = 60
 
 If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. You could skip on giving  This can be done pretty simply just by using the following commands:
 
