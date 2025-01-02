@@ -1,4 +1,4 @@
-Broadly speaking, follow the intructions to install the game, then run the following commands from your root M&F directory (which contains `update-db.sql`).
+Broadly speaking, follow the intructions to install the game, then run the following commands from your root M&F directory (which contains `sql/update-db.sql`).
 
 ```bash
 dropdb maf # Drop modern database
