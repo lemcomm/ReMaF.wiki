@@ -75,7 +75,7 @@ More RAM lets the turn processing happen faster and in fewer database actions, w
 > memory_limit = 256M  
 > max_execution_time = 60
 
-If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. You could skip on giving  This can be done pretty simply just by using the following commands:
+If you're using a local database, you'll also want to setup PostgreSQL to have a user and database for M&F. We recommend calling them both "maf", as it keeps things simpler. This can be done pretty simply just by using the following commands:
 
 * `sudo su postgres` -- Login as psql super user
 * `psql` -- Launch PSQL
@@ -116,16 +116,16 @@ While M&F is fairly tolerant towards having no in-game data, there are certain t
 ### Part 5.1 - Building the Rest of the Database
 So, lets build that database, and by that we mean lets tell Doctrine to do it for us. First, lets make sure it can talk to the database right:
 
-* `php app/console doctrine:schema:update --dump-sql`
+* `php bin/console doctrine:schema:update --dump-sql`
 
 If that dumps out hundreds and hundreds of lines of create and alter table commands, excellent! There should be over 1000 of them, and that's what we want. It means Doctrine can not only talk to the database, but knows what it needs to do to bring it up to what the game expects!
 
-* `php app/console doctrine:schema:update --force`
+* `php bin/console doctrine:schema:update --force`
 
 ### Part 5.2 - Loading Type Data
 The Development database doesn't include the basic type data, so next we can load those in:
 
-* `php app/console doctrine:fixtures:load --append`
+* `php bin/console doctrine:fixtures:load --append`
 
 This should generate less than 20 lines of console output, telling you it's loading in different DataFixture files. If you drop --append and do the confirmation, you'll need to drop the database and rebuild it, because you've dumped your map data. Sorry.
 
@@ -142,11 +142,11 @@ Next, you need to run a single simple command inside the SQL database you made e
 ### Part 5.4 - Creating a User
 You will need some credentials to log into your own instance, so run the following command and provide the requested data.
 
-* `php app/console maf:user:create`
+* `php bin/console maf:user:create`
 
 If you want to test GM or Admin sides, you'll also need to run:
 
-* `php app/console maf:user:promote`
+* `php bin/console maf:user:promote`
 
 And assign the appropriate role you wish to test.
 
