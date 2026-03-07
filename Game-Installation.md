@@ -8,7 +8,7 @@ Might & Fealty was designed to run on a Debian Server using Apache2, PHP5, Pytho
 * 4 GB RAM -- Certain game scripts (mostly battles, but also some game turn code) require a considerable amount of memory, and will check php.ini's config value for max memory to use. Update that in your local config as appropriate.
 * HDD with at least 5GB of free space. -- This is mostly to allow space for the statistics logging, which will in time take up the bulk of your database--stats and messages anyways.
 
-Because someone will ask, M&F itself runs on a 4 CPU vHost with 8GB of RAM, hosted at [Linode](https://www.linode.com/lp/refer/?r=aa4efdad3b06c149eb7dd90af49585b8691b2dc3) (and yes, that's a referral link, you can web search Linode yourself if that bothers you, but using it gets you $100 credit and if you do spend $25 we get a $25 credit for referring you).
+Because someone will ask, M&F itself runs on a 4 CPU vHost with 8GB of RAM, hosted at [Akamai](https://www.linode.com/lp/refer/?r=aa4efdad3b06c149eb7dd90af49585b8691b2dc3) (and yes, that's a referral link, you can web search Akamai yourself if that bothers you, but using it gets you $100 credit and if you do spend $25 we get a $25 credit for referring you).
 
 Note: The game code here assumes that there is a GIS map server at `https://maps.[YOURHOST.YOURTLD]/` in order to render the map. If you want to change these, you'll need to edit [map.js](https://github.com/lemcomm/ReMaF/blob/main/public/map/map.js) so that `basepath` points to the appropriate location. If you're setting up a development instance, I recommend just pointing them to the live game--that is, overwrite the host variable to `mightandfealty.com`.
 
