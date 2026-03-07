@@ -146,7 +146,7 @@ You will need some credentials to log into your own instance, so run the followi
 
 If you want to test GM or Admin sides, you'll also need to run:
 
-* ~~`php app/console maf:user:promote`~~
+* `php app/console maf:user:promote`
 
 And assign the appropriate role you wish to test.
 
@@ -154,7 +154,7 @@ And assign the appropriate role you wish to test.
 At this point, its best to test your configuration. The easiest way to do this, if you're installing it locally, is to navigate to the maf directory and have PHP start a server up, then navigate to 127.0.0.1:8000/en/ in the machine's browser and see if the homepage will load.
 
 * `cd /var/www/maf/`  
-* `php app/console server:start`
+* `symfony server:start -d`
 
 At this point, you should have a user account to log in with. Go ahead and click login on the M&F landing page, fill out the boxes, and press submit. If you get a blank page going nowhere, restart your machine. This means PHP isn't loading the SQL drivers correctly.
 
